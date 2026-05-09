@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InkDrop — T-Shirts & More by Independent Artists</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1f3a8a;
+    --blue-mid: #2a4db5;
+    --blue-light: #3a63d4;
+    --accent: #ff6b35;
+    --accent-dark: #e05520;
+    --green: #22c55e;
+    --white: #ffffff;
+    --off: #f7f8fc;
+    --gray-50: #f0f2f8;
+    --gray-100: #e2e6f0;
+    --gray-300: #b0b8cc;
+    --gray-500: #6b7494;
+    --gray-700: #3a4060;
+    --ink: #111827;
+    --card-shadow: 0 2px 16px rgba(31,58,138,0.09);
+    --card-shadow-hover: 0 8px 36px rgba(31,58,138,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP PROMO BAR ── */
+  .promo-bar {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    position: relative;
+  }
+  .promo-bar span { color: #ffd166; }
+  .promo-close {
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer; font-size: 1rem;
+    transition: color 0.2s;
+  }
+  .promo-close:hover { color: white; }
+
+  /* ── NAV ── */
+  nav {
+    background: white;
+    border-bottom: 2px solid var(--gray-100);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .nav-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--accent); }
+
+  .search-wrap {
+    flex: 1;
+    max-width: 520px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 48px 10px 16px;
+    border: 2px solid var(--gray-100);
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--off);
+    color: var(--ink);
+  }
+  .search-wrap input:focus {
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(58,99,212,0.12);
+    background: white;
+  }
+  .search-wrap input::placeholder { color: var(--gray-300); }
+  .search-icon {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--gray-500);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-link {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--gray-700);
+    transition: all 0.18s;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  .nav-link:hover { background: var(--gray-50); color: var(--blue); }
+
+  .nav-btn-outline {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 2px solid var(--blue);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: white;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.18s;
+  }
+  .nav-btn-outline:hover { background: var(--blue); color: white; }
+
+  .nav-btn-solid {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.18s;
+  }
+  .nav-btn-solid:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  .cart-icon {
+    position: relative;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--off);
+    cursor: pointer;
+    font-size: 1.15rem;
+    border: none;
+    transition: background 0.18s;
+  }
+  .cart-icon:hover { background: var(--gray-100); }
+  .cart-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 800;
+    border-radius: 50%;
+    width: 17px; height: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Category tabs */
+  .nav-tabs {
+    border-top: 1px solid var(--gray-100);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs-inner {
+    display: flex;
+    gap: 0;
+    padding: 0 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .tab-link {
+    padding: 11px 18px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.18s;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+  }
+  .tab-link:hover { color: var(--blue); border-bottom-color: var(--blue-light); }
+  .tab-link.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #1f3a8a 0%, #2a4db5 55%, #1a5276 100%);
+    padding: 56px 32px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, rgba(255,255,255,0.05) 0%, transparent 30%);
+  }
+
+  /* Dot grid texture */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text { flex: 1; max-width: 560px; }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero h1 em { color: #ffd166; font-style: normal; }
+
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.65;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .hero-cta {
+    padding: 13px 28px;
+    border-radius: 100px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+  .hero-cta-primary { background: var(--accent); color: white; }
+  .hero-cta-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,0.4); }
+  .hero-cta-ghost { background: rgba(255,255,255,0.12); color: white; border: 2px solid rgba(255,255,255,0.3); }
+  .hero-cta-ghost:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* Hero shirt showcase */
+  .hero-visual {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 140px);
+    grid-template-rows: repeat(2, 140px);
+    gap: 12px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-shirt {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .hero-shirt:hover { transform: scale(1.06) rotate(-2deg); }
+  .hero-shirt:nth-child(1) { background: linear-gradient(135deg,#fde8ec,#f5b8c4); grid-column: 1; grid-row: 1; }
+  .hero-shirt:nth-child(2) { background: linear-gradient(135deg,#daeeff,#9cc8f0); grid-column: 2; grid-row: 1; transform: translateY(16px); }
+  .hero-shirt:nth-child(3) { background: linear-gradient(135deg,#e0f5e8,#a8ddb8); grid-column: 3; grid-row: 1; }
+  .hero-shirt:nth-child(4) { background: linear-gradient(135deg,#fdf5e0,#f5dca0); grid-column: 1; grid-row: 2; transform: translateY(-8px); }
+  .hero-shirt:nth-child(5) { background: linear-gradient(135deg,#f0e8fd,#c8a8f0); grid-column: 2; grid-row: 2; }
+  .hero-shirt:nth-child(6) { background: linear-gradient(135deg,#1a1a2e,#3d2060); grid-column: 3; grid-row: 2; transform: translateY(-16px); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--off);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 18px 32px;
+  }
+  .stats-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--blue);
+  }
+  .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ── SECTION COMMON ── */
+  .section {
+    padding: 52px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .section-title span { color: var(--blue); }
+
+  .view-all {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s;
+  }
+  .view-all:hover { gap: 8px; }
+
+  /* ── FILTER CHIPS ── */
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .chip {
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 2px solid var(--gray-100);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all 0.18s;
+  }
+  .chip:hover { border-color: var(--blue-light); color: var(--blue); }
+  .chip.active { background: var(--blue); border-color: var(--blue); color: white; }
+
+  /* ── PRODUCT GRID ── */
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+  }
+
+  .pcard {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .pcard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .pcard-img {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease;
+  }
+  .pcard:hover .pcard-img { transform: scale(1.04); }
+
+  .pcard-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-sale { background: var(--accent); color: white; }
+  .badge-new  { background: var(--green); color: white; }
+  .badge-hot  { background: var(--blue); color: white; }
+
+  .pcard-wish {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: all 0.2s;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  .pcard:hover .pcard-wish {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .pcard-wish:hover { transform: scale(1.2) !important; }
+  .pcard-wish.on { opacity: 1; transform: scale(1); color: red; }
+
+  .pcard-body { padding: 12px 14px 16px; }
+
+  .pcard-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+
+  .pcard-artist {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .pcard-artist a { color: inherit; text-decoration: none; }
+  .pcard-artist a:hover { color: var(--blue); }
+
+  .pcard-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .stars { color: #f5a623; font-size: 0.75rem; letter-spacing: 1px; }
+  .star-count { font-size: 0.72rem; color: var(--gray-500); font-weight: 600; }
+
+  .pcard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pcard-price { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+  .pcard-sale-price { font-size: 0.8rem; color: var(--gray-300); text-decoration: line-through; margin-left: 4px; }
+
+  .add-cart-btn {
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .pcard:hover .add-cart-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .add-cart-btn:hover { background: var(--blue-mid); }
+
+  /* ── SALE BANNER ── */
+  .sale-banner {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+    color: white;
+    padding: 32px;
+    margin: 0 32px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .sale-banner::before {
+    content: '🔥';
+    position: absolute;
+    right: 160px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .sale-text h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .sale-text p { font-size: 0.92rem; opacity: 0.88; }
+  .sale-countdown {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .count-block {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 54px;
+  }
+  .count-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .count-label { font-size: 0.65rem; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; }
+  .count-sep { font-size: 1.4rem; font-weight: 800; opacity: 0.6; }
+  .sale-shop-btn {
+    padding: 13px 28px;
+    background: white;
+    color: var(--accent-dark);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .sale-shop-btn:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+  /* ── CATEGORY PILLS ── */
+  .cat-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 32px;
+    background: var(--off);
+  }
+  .cat-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 100px;
+    background: white;
+    border: 2px solid var(--gray-100);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    transition: all 0.2s;
+    box-shadow: var(--card-shadow);
+    text-decoration: none;
+  }
+  .cat-pill:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(31,58,138,0.14);
+  }
+  .cat-pill-icon { font-size: 1.2rem; }
+
+  /* ── SHIRT TYPES ── */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .type-card {
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: var(--card-shadow);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .type-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); }
+  .type-img {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+  }
+  .type-label {
+    background: white;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: linear-gradient(160deg, #f0f4ff 0%, #e8f0fe 100%);
+    padding: 60px 32px;
+  }
+  .how-inner { max-width: 1400px; margin: 0 auto; }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    margin-top: 36px;
+  }
+  .how-step {
+    text-align: center;
+    padding: 28px 20px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s;
+  }
+  .how-step:hover { transform: translateY(-4px); }
+  .how-icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 16px;
+  }
+  .how-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--blue-light);
+    margin-bottom: 6px;
+  }
+  .how-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+  .how-desc { font-size: 0.84rem; color: var(--gray-500); line-height: 1.6; }
+
+  /* ── ARTIST CTA ── */
+  .artist-cta {
+    background: var(--ink);
+    color: white;
+    padding: 60px 32px;
+    text-align: center;
+  }
+  .artist-cta-inner { max-width: 600px; margin: 0 auto; }
+  .artist-cta h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .artist-cta h2 em { color: #ffd166; font-style: normal; }
+  .artist-cta p { color: rgba(255,255,255,0.68); font-size: 0.95rem; line-height: 1.65; margin-bottom: 28px; }
+  .artist-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── GUARANTEE STRIP ── */
+  .guarantee {
+    border-top: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 24px 32px;
+    background: white;
+  }
+  .guarantee-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .g-item { display: flex; align-items: center; gap: 10px; }
+  .g-icon { font-size: 1.5rem; }
+  .g-text { }
+  .g-title { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+  .g-sub { font-size: 0.78rem; color: var(--gray-500); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1b4b;
+    color: white;
+    padding: 56px 32px 28px;
+  }
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 36px;
+    margin-bottom: 40px;
+  }
+  .footer-logo {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-desc { font-size: 0.84rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 8px; }
+  .fsocial {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer;
+    transition: background 0.18s;
+  }
+  .fsocial:hover { background: var(--accent); border-color: var(--accent); }
+  .footer-h { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.18s; font-weight: 600; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.35); font-weight: 600; }
+
+  /* ── TOAST ── */
+  #toastContainer {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toast {
+    background: var(--ink);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    border-left: 4px solid var(--blue-light);
+    animation: toastIn 0.3s ease, toastOut 0.35s ease 2.6s both;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 320px;
+  }
+  @keyframes toastIn  { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+  @keyframes toastOut { from{opacity:1} to{opacity:0} }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-main { padding: 10px 16px; }
+    .hero { padding: 36px 16px; }
+    .section { padding: 36px 16px; }
+    .sale-banner { margin: 0 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-inner { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Promo bar -->
+<div class="promo-bar" id="promoBar">
+  🎉 <span>SITEWIDE SALE</span> — All Classic Tees just <span>$14</span> · Use code <span>INKDROP14</span> at checkout
+  <button class="promo-close" onclick="document.getElementById('promoBar').remove()">✕</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-main">
+    <a href="#" class="logo">Ink<span>Drop</span></a>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search 5 million+ designs…">
+      <span class="search-icon" onclick="doSearch()">🔍</span>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-link" onclick="toast('👤 Login page coming soon!')">Log In</button>
+      <button class="nav-btn-outline" onclick="toast('📝 Sign up coming soon!')">Sign Up</button>
+      <button class="nav-btn-solid" onclick="toast('🎨 Start selling your art!')">Sell Your Art</button>
+      <button class="cart-icon" onclick="toast('🛒 Cart: 3 items — $62.00')">
+        🛒
+        <span class="cart-badge" id="cartBadge">3</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <div class="nav-tabs-inner" id="navTabs">
+      <a class="tab-link active" href="#" onclick="setTab(this,'All');return false">All Designs</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'T-Shirts');return false">T-Shirts</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Hoodies');return false">Hoodies & Sweatshirts</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Tanks');return false">Tank Tops</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Baby');return false">Baby & Kids</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Stickers');return false">Stickers</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Magnets');return false">Magnets</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Mugs');return false">Mugs</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Notebooks');return false">Notebooks</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Posters');return false">Posters</a>
+      <a class="tab-link" href="#" onclick="setTab(this,'Tapestries');return false">Tapestries</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-pill">🌟 5,000,000+ Unique Designs</div>
+      <h1>Wear Art Made by <em>Real People</em></h1>
+      <p>Every design is created by an independent artist. Shop tees, hoodies, stickers, and more — all printed on demand, just for you.</p>
+      <div class="hero-actions">
+        <button class="hero-cta hero-cta-primary" onclick="toast('🛍️ Start shopping!')">Shop All Designs</button>
+        <button class="hero-cta hero-cta-ghost" onclick="toast('🎨 Become a seller — it\'s free!')">Become a Designer</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-shirt" onclick="toast('🦋 Butterfly Dream Tee!')">🦋</div>
+      <div class="hero-shirt" onclick="toast('🌊 Ocean Vibes Tee!')">🌊</div>
+      <div class="hero-shirt" onclick="toast('🌿 Nature Lover Tee!')">🌿</div>
+      <div class="hero-shirt" onclick="toast('☀️ Sunny Daze Tee!')">☀️</div>
+      <div class="hero-shirt" onclick="toast('🔮 Mystic Tee!')">🔮</div>
+      <div class="hero-shirt" onclick="toast('🚀 Space Explorer Tee!')">🚀</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">5M+</div><div class="stat-label">Unique Designs</div></div>
+    <div class="stat-item"><div class="stat-num">400K+</div><div class="stat-label">Independent Artists</div></div>
+    <div class="stat-item"><div class="stat-num">4.8★</div><div class="stat-label">Average Rating</div></div>
+    <div class="stat-item"><div class="stat-num">30 Days</div><div class="stat-label">Free Returns</div></div>
+    <div class="stat-item"><div class="stat-num">$4</div><div class="stat-label">Artist Contribution</div></div>
+  </div>
+</div>
+
+<!-- TRENDING -->
+<div class="section">
+  <div class="section-head">
+    <h2 class="section-title">🔥 <span>Trending</span> Right Now</h2>
+    <a href="#" class="view-all" onclick="toast('Viewing all trending');return false">View All →</a>
+  </div>
+
+  <div class="filter-chips" id="trendChips">
+    <button class="chip active" onclick="filterChip(this,'all')">All</button>
+    <button class="chip" onclick="filterChip(this,'tshirts')">T-Shirts</button>
+    <button class="chip" onclick="filterChip(this,'hoodies')">Hoodies</button>
+    <button class="chip" onclick="filterChip(this,'stickers')">Stickers</button>
+    <button class="chip" onclick="filterChip(this,'mugs')">Mugs</button>
+    <button class="chip" onclick="filterChip(this,'tanks')">Tanks</button>
+  </div>
+
+  <div class="grid-5" id="trendGrid"></div>
+</div>
+
+<!-- SALE BANNER -->
+<div class="sale-banner">
+  <div class="sale-text">
+    <h2>🔥 Flash Sale — Classic Tees $14</h2>
+    <p>Limited time. No code needed. Over 2 million designs eligible.</p>
+  </div>
+  <div class="sale-countdown">
+    <div class="count-block"><div class="count-num" id="cH">08</div><div class="count-label">Hours</div></div>
+    <div class="count-sep">:</div>
+    <div class="count-block"><div class="count-num" id="cM">42</div><div class="count-label">Mins</div></div>
+    <div class="count-sep">:</div>
+    <div class="count-block"><div class="count-num" id="cS">17</div><div class="count-label">Secs</div></div>
+  </div>
+  <button class="sale-shop-btn" onclick="toast('🛒 Sale items loading!')">Shop the Sale</button>
+</div>
+
+<!-- CATEGORY PILLS -->
+<div class="cat-pills">
+  <a href="#" class="cat-pill" onclick="toast('👕 T-Shirts');return false"><span class="cat-pill-icon">👕</span>T-Shirts</a>
+  <a href="#" class="cat-pill" onclick="toast('🧥 Hoodies');return false"><span class="cat-pill-icon">🧥</span>Hoodies</a>
+  <a href="#" class="cat-pill" onclick="toast('🎽 Tank Tops');return false"><span class="cat-pill-icon">🎽</span>Tank Tops</a>
+  <a href="#" class="cat-pill" onclick="toast('👶 Kids');return false"><span class="cat-pill-icon">👶</span>Kids & Baby</a>
+  <a href="#" class="cat-pill" onclick="toast('😊 Stickers');return false"><span class="cat-pill-icon">😊</span>Stickers</a>
+  <a href="#" class="cat-pill" onclick="toast('☕ Mugs');return false"><span class="cat-pill-icon">☕</span>Mugs</a>
+  <a href="#" class="cat-pill" onclick="toast('📓 Notebooks');return false"><span class="cat-pill-icon">📓</span>Notebooks</a>
+  <a href="#" class="cat-pill" onclick="toast('🗓️ Posters');return false"><span class="cat-pill-icon">🗓️</span>Posters</a>
+  <a href="#" class="cat-pill" onclick="toast('🧲 Magnets');return false"><span class="cat-pill-icon">🧲</span>Magnets</a>
+  <a href="#" class="cat-pill" onclick="toast('🖼️ Tapestries');return false"><span class="cat-pill-icon">🖼️</span>Tapestries</a>
+</div>
+
+<!-- PRODUCT TYPES -->
+<div class="section">
+  <div class="section-head">
+    <h2 class="section-title">Shop by <span>Product Type</span></h2>
+  </div>
+  <div class="types-grid" id="typesGrid"></div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<div class="section" style="background:var(--off); max-width:100%; padding:52px 0;">
+  <div style="max-width:1400px; margin:0 auto; padding:0 32px;">
+    <div class="section-head">
+      <h2 class="section-title">✨ <span>New</span> Arrivals</h2>
+      <a href="#" class="view-all" onclick="toast('Browsing new arrivals');return false">See All →</a>
+    </div>
+    <div class="grid-5" id="newGrid"></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <h2 class="section-title" style="text-align:center">How <span>InkDrop</span> Works</h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-icon">🔍</div>
+        <div class="how-num">Step 01</div>
+        <div class="how-title">Find Your Design</div>
+        <div class="how-desc">Browse millions of designs from hundreds of thousands of independent artists worldwide.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">🛒</div>
+        <div class="how-num">Step 02</div>
+        <div class="how-title">Pick Your Product</div>
+        <div class="how-desc">Choose your size, color, and product type — tee, hoodie, mug, sticker, and much more.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">🖨️</div>
+        <div class="how-num">Step 03</div>
+        <div class="how-title">Printed On Demand</div>
+        <div class="how-desc">Your order is printed fresh just for you using premium materials and eco-friendly inks.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">📦</div>
+        <div class="how-num">Step 04</div>
+        <div class="how-title">Delivered to You</div>
+        <div class="how-desc">Shipped worldwide in 3–5 business days. Free 30-day returns, guaranteed satisfaction.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUARANTEE STRIP -->
+<div class="guarantee">
+  <div class="guarantee-inner">
+    <div class="g-item"><span class="g-icon">🛡️</span><div class="g-text"><div class="g-title">100% Satisfaction Guarantee</div><div class="g-sub">Love it or we'll fix it — free</div></div></div>
+    <div class="g-item"><span class="g-icon">🚚</span><div class="g-text"><div class="g-title">Free Shipping Over $50</div><div class="g-sub">To the US, UK, CA & AU</div></div></div>
+    <div class="g-item"><span class="g-icon">♻️</span><div class="g-text"><div class="g-title">Eco-Friendly Printing</div><div class="g-sub">Water-based inks, ethical production</div></div></div>
+    <div class="g-item"><span class="g-icon">🎨</span><div class="g-text"><div class="g-title">$4 to Every Artist</div><div class="g-sub">Your purchase directly supports creators</div></div></div>
+    <div class="g-item"><span class="g-icon">🔒</span><div class="g-text"><div class="g-title">Secure Checkout</div><div class="g-sub">SSL encrypted, all major cards accepted</div></div></div>
+  </div>
+</div>
+
+<!-- ARTIST CTA -->
+<div class="artist-cta">
+  <div class="artist-cta-inner">
+    <h2>Turn Your Art Into <em>Income</em></h2>
+    <p>Join 400,000+ designers already selling on InkDrop. Upload your designs, set your markup, and earn money every time someone buys — no upfront costs, no inventory, no risk.</p>
+    <div class="artist-cta-btns">
+      <button class="hero-cta hero-cta-primary" onclick="toast('🎨 Artist signup coming soon!')">Start Selling Free</button>
+      <button class="hero-cta hero-cta-ghost" onclick="toast('📖 Learn how it works')">Learn More</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">Ink<span>Drop</span></span>
+      <p class="footer-desc">InkDrop is the marketplace for independent artists. We print your designs on premium products and ship them straight to your door. Every purchase supports a real creator.</p>
+      <div class="footer-socials">
+        <div class="fsocial" onclick="toast('Instagram 📸')">📸</div>
+        <div class="fsocial" onclick="toast('TikTok 🎵')">🎵</div>
+        <div class="fsocial" onclick="toast('Pinterest 📌')">📌</div>
+        <div class="fsocial" onclick="toast('Twitter/X 🐦')">🐦</div>
+        <div class="fsocial" onclick="toast('YouTube ▶️')">▶️</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-h">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">On Sale</a></li>
+        <li><a href="#">T-Shirts</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Stickers</a></li>
+        <li><a href="#">Gifts</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Designers</div>
+      <ul class="footer-links">
+        <li><a href="#">Start Selling</a></li>
+        <li><a href="#">Artist Dashboard</a></li>
+        <li><a href="#">Upload Art</a></li>
+        <li><a href="#">Earnings FAQ</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Design Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Order Status</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Size Charts</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 InkDrop Inc. All rights reserved.</span>
+    <span class="footer-copy">Made with ❤️ for artists everywhere</span>
+  </div>
+</footer>
+
+<div id="toastContainer"></div>
+
+<script>
+/* ── DATA ── */
+const trendingData = [
+  {emoji:'🦖',bg:'linear-gradient(135deg,#e8f5e8,#b8e8b8)',name:'Dino Dad Vibes',artist:'PrehistoricPress',price:19.99,oldPrice:null,badge:'hot',rating:4.9,reviews:1204,type:'tshirts'},
+  {emoji:'🌙',bg:'linear-gradient(135deg,#0d0d2b,#1a1a4a)',name:'Moon Child Hoodie',artist:'NightOwlArt',price:42.00,oldPrice:null,badge:'new',rating:4.7,reviews:382,type:'hoodies'},
+  {emoji:'🐱',bg:'linear-gradient(135deg,#fff0f0,#ffd0d0)',name:'Cat Mom Life',artist:'KittyKreations',price:14.00,oldPrice:24.99,badge:'sale',rating:4.8,reviews:2109,type:'tshirts'},
+  {emoji:'🍕',bg:'linear-gradient(135deg,#fff8e8,#ffe0a0)',name:'Pizza Is Life Sticker',artist:'FoodieDesigns',price:3.99,oldPrice:null,badge:null,rating:4.6,reviews:876,type:'stickers'},
+  {emoji:'🧘',bg:'linear-gradient(135deg,#e8f0f8,#c0d0e8)',name:'Meditation Flow',artist:'ZenCanvas',price:19.99,oldPrice:null,badge:null,rating:4.7,reviews:541,type:'tanks'},
+  {emoji:'☕',bg:'linear-gradient(135deg,#3d2010,#6a3820)',name:'But First Coffee Mug',artist:'MorningBrew',price:16.50,oldPrice:null,badge:'hot',rating:4.9,reviews:3312,type:'mugs'},
+  {emoji:'🦋',bg:'linear-gradient(135deg,#f0e8fd,#d0a8f0)',name:'Monarch Flutter',artist:'NatureInk',price:14.00,oldPrice:24.99,badge:'sale',rating:4.8,reviews:788,type:'tshirts'},
+  {emoji:'🌊',bg:'linear-gradient(135deg,#e0f4fd,#90d0f0)',name:'Wave Rider Tank',artist:'SurfScript',price:21.00,oldPrice:null,badge:'new',rating:4.5,reviews:233,type:'tanks'},
+  {emoji:'🦊',bg:'linear-gradient(135deg,#fdf0e0,#f5c880)',name:'Foxy Hoodie',artist:'WildThread',price:44.99,oldPrice:null,badge:null,rating:4.6,reviews:429,type:'hoodies'},
+  {emoji:'🌸',bg:'linear-gradient(135deg,#fde8f0,#f5a8c8)',name:'Sakura Season',artist:'BlossomCo',price:14.00,oldPrice:24.99,badge:'sale',rating:4.7,reviews:1567,type:'tshirts'},
+];
+
+const newData = [
+  {emoji:'🐙',bg:'linear-gradient(135deg,#e8eef5,#c0d0e0)',name:'Octopus Dreams',artist:'DeepSeaDesign',price:22.00,oldPrice:null,badge:'new',rating:4.8,reviews:18,type:'tshirts'},
+  {emoji:'🏔️',bg:'linear-gradient(135deg,#e8f0e8,#b0c8b0)',name:'Alpine Spirit',artist:'MountainMade',price:14.00,oldPrice:24.99,badge:'sale',rating:5.0,reviews:7,type:'tshirts'},
+  {emoji:'🎸',bg:'linear-gradient(135deg,#2a1020,#5a2040)',name:'Rock Forever Tee',artist:'GrungeInk',price:19.99,oldPrice:null,badge:'new',rating:4.9,reviews:31,type:'tshirts'},
+  {emoji:'🌻',bg:'linear-gradient(135deg,#fdf8e0,#f5e090)',name:'Sunflower Power',artist:'GardenArt',price:3.50,oldPrice:null,badge:'new',rating:4.7,reviews:12,type:'stickers'},
+  {emoji:'🦩',bg:'linear-gradient(135deg,#fde8f8,#f0a8e0)',name:'Flamingo Flair',artist:'TropicThread',price:22.00,oldPrice:null,badge:'new',rating:4.6,reviews:22,type:'tanks'},
+];
+
+const productTypes = [
+  {emoji:'👕',bg:'linear-gradient(135deg,#e8f0fd,#c0d4f8)',label:'Classic Tees',from:'From $14'},
+  {emoji:'🧥',bg:'linear-gradient(135deg,#1a1a2e,#2d2d50)',label:'Hoodies',from:'From $39'},
+  {emoji:'🎽',bg:'linear-gradient(135deg,#e8fdf0,#a8f0c0)',label:'Tank Tops',from:'From $19'},
+  {emoji:'😊',bg:'linear-gradient(135deg,#fff8e8,#ffe8a0)',label:'Stickers',from:'From $2.50'},
+  {emoji:'☕',bg:'linear-gradient(135deg,#3d1a0a,#6a3218)',label:'Mugs',from:'From $16'},
+  {emoji:'📓',bg:'linear-gradient(135deg,#e0e8f8,#b0c0e0)',label:'Notebooks',from:'From $14'},
+  {emoji:'👶',bg:'linear-gradient(135deg,#fde8ec,#f8c0cc)',label:'Kids & Baby',from:'From $19'},
+  {emoji:'🖼️',bg:'linear-gradient(135deg,#f8f0e0,#e8d0a0)',label:'Tapestries',from:'From $35'},
+];
+
+/* ── RENDER ── */
+function renderCards(data, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map(p => `
+    <div class="pcard" onclick="addToCart('${p.name}', ${p.price})">
+      <div class="pcard-img" style="background:${p.bg}">
+        ${p.emoji}
+        ${p.badge ? `<span class="pcard-badge badge-${p.badge}">${p.badge.toUpperCase()}</span>` : ''}
+        <button class="pcard-wish" onclick="event.stopPropagation();toggleWish(this)">♡</button>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-artist">by <a href="#">${p.artist}</a></div>
+        <div class="pcard-stars">
+          <span class="stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span>
+          <span class="star-count">(${p.reviews.toLocaleString()})</span>
+        </div>
+        <div class="pcard-footer">
+          <div>
+            <span class="pcard-price">$${p.price.toFixed(2)}</span>
+            ${p.oldPrice ? `<span class="pcard-sale-price">$${p.oldPrice.toFixed(2)}</span>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.name}',${p.price})">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTypes() {
+  document.getElementById('typesGrid').innerHTML = productTypes.map(t => `
+    <a class="type-card" href="#" onclick="toast('Browsing ${t.label}');return false">
+      <div class="type-img" style="background:${t.bg}">${t.emoji}</div>
+      <div class="type-label">${t.label}<br><span style="color:var(--blue-light);font-size:0.78rem;">${t.from}</span></div>
+    </a>
+  `).join('');
+}
+
+/* ── INTERACTIONS ── */
+let cartCount = 3;
+function addToCart(name, price) {
+  cartCount++;
+  document.getElementById('cartBadge').textContent = cartCount;
+  toast(`🛒 Added "${name}" — $${price.toFixed(2)}`);
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('on');
+  btn.textContent = btn.classList.contains('on') ? '♥' : '♡';
+  toast(btn.classList.contains('on') ? '❤️ Saved to favorites!' : '💔 Removed from favorites');
+}
+
+function filterChip(btn, type) {
+  document.querySelectorAll('#trendChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = type === 'all' ? trendingData : trendingData.filter(p => p.type === type);
+  renderCards(filtered.length ? filtered : trendingData, 'trendGrid');
+}
+
+function setTab(el, label) {
+  document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  toast(`Browsing ${label}`);
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) toast(`🔍 Searching for "${q}"…`);
+}
+document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
+
+/* ── COUNTDOWN TIMER ── */
+let totalSecs = 8 * 3600 + 42 * 60 + 17;
+setInterval(() => {
+  if (totalSecs <= 0) return;
+  totalSecs--;
+  const h = Math.floor(totalSecs / 3600);
+  const m = Math.floor((totalSecs % 3600) / 60);
+  const s = totalSecs % 60;
+  document.getElementById('cH').textContent = String(h).padStart(2,'0');
+  document.getElementById('cM').textContent = String(m).padStart(2,'0');
+  document.getElementById('cS').textContent = String(s).padStart(2,'0');
+}, 1000);
+
+/* ── TOAST ── */
+function toast(msg) {
+  const wrap = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3100);
+}
+
+/* ── INIT ── */
+renderCards(trendingData, 'trendGrid');
+renderCards(newData, 'newGrid');
+renderTypes();
+</script>
+</body>
+</html>
